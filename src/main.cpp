@@ -44,6 +44,14 @@ void Draw_line(App& app, Point p1, Point p2, std::uint32_t color) {
   }
 }
 
+// Function to draw a triangle.
+void Draw_triangle(App& app,
+                   Point p1,
+                   Point p2,
+                   Point p3,
+                   std::uint32_t color) {
+  // todo.
+}
 // Create the points p1 and p2.
 Point p1 = {50.0f, 70.0f};
 Point p2 = {120.0f, 160.0f};
