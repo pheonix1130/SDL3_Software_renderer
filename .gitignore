@@ -1,0 +1,5 @@
+# ignore the build file.
+build/
+.cache/
+#ignore the compile_commands.jason
+compile_commands.json
