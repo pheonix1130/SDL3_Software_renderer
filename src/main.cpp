@@ -2,7 +2,7 @@
 #include <SDL3/SDL_main.h>
 #include "../includes/app.hpp"
 
-SDL_AppResult SDL_AppInit(void** appstate) {
+SDL_AppResult SDL_AppInit(void** appstate, int, char**) {
   App* app = new App();  // Create the app in heap, and returns its adress.
   *appstate = app;       // Store the app address so later we can delete it.
   return app->Init() ? SDL_APP_CONTINUE : SDL_APP_FAILURE;
