@@ -1,7 +1,6 @@
 #define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
-#include <algorithm>
 #include <cmath>
 #include <cstdint>
 
@@ -20,8 +19,8 @@ struct App {
 };
 
 struct Point {
-  float x = 0.0f;
-  float y = 0.0f;
+  int x = 0;
+  int y = 0;
 };
 
 // Declare and define the Draw_pixel function.
@@ -32,29 +31,35 @@ void Draw_pixel(App& app, int x, int y, std::uint32_t color) {
 }
 
 void Draw_line(App& app, Point p1, Point p2, std::uint32_t color) {
-  float dx = p2.x - p1.x;
-  float dy = p2.y - p1.y;
-  int steps = static_cast<int>(std::ceil(std::max(std::abs(dx), std::abs(dy))));
+  int dx = std::abs(p2.x - p1.x);
+  int dy = -std::abs(p2.y - p1.y);
+  int sx = 1;
+  if (p1.x > p2.x)
+    sx = -1;
+  int sy = 1;
+  if (p1.y > p2.y)
+    sy = -1;
+  int error = dx + dy;
 
-  for (int i = 0; i <= steps; i++) {
-    float t = steps == 0 ? 0.0f : static_cast<float>(i) / steps;
-    int x = static_cast<int>(std::lround(p1.x + t * dx));
-    int y = static_cast<int>(std::lround(p1.y + t * dy));
-    Draw_pixel(app, x, y, color);
+  while (true) {
+    Draw_pixel(app, p1.x, p1.y, color);
+    if (p1.x == p2.x && p1.y == p2.y)
+      break;
+    int e2 = 2 * error;
+    if (e2 >= dy) {
+      error += dy;
+      p1.x += sx;
+    }
+    if (e2 <= dx) {
+      error += dx;
+      p1.y += sy;
+    }
   }
 }
 
-// Function to draw a triangle.
-void Draw_triangle(App& app,
-                   Point p1,
-                   Point p2,
-                   Point p3,
-                   std::uint32_t color) {
-  // todo.
-}
 // Create the points p1 and p2.
-Point p1 = {50.0f, 70.0f};
-Point p2 = {120.0f, 160.0f};
+Point p1 = {50, 70};
+Point p2 = {120, 160};
 // SDL_init funtion is called only once at the start.
 
 SDL_AppResult SDL_AppInit(void** appstate, int, char**) {
