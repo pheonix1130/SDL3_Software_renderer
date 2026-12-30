@@ -58,8 +58,8 @@ void Draw_line(App& app, Point p1, Point p2, std::uint32_t color) {
 }
 
 // Create the points p1 and p2.
-Point p1 = {50, 70};
-Point p2 = {120, 160};
+Point p1 = {120, 120};
+Point p2 = {120, 70};
 // SDL_init funtion is called only once at the start.
 
 SDL_AppResult SDL_AppInit(void** appstate, int, char**) {
