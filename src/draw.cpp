@@ -34,3 +34,14 @@ void Draw_line(Framebuffer& fb, Point p1, Point p2, std::uint32_t color) {
     }
   }
 }
+
+// The following function tries to draw a triangle from 3 points.
+void Draw_Triangle(Framebuffer& fb,
+                   Point p1,
+                   Point p2,
+                   Point p3,
+                   std::uint32_t color) {
+  Draw_line(fb, p1, p2, color);
+  Draw_line(fb, p1, p3, color);
+  Draw_line(fb, p2, p3, color);
+}

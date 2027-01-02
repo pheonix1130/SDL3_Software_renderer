@@ -30,6 +30,7 @@ bool App::Init() {
 }
 Point p1 = {47, 140};
 Point p2 = {108, 130};
+Point p3 = {150, 89};
 // This will listen for Events.
 SDL_AppResult App::Event(const SDL_Event& event) {
   if (event.type == SDL_EVENT_QUIT) {
@@ -43,7 +44,7 @@ SDL_AppResult App::Iterate() {
   // Fill the frame buffer with a clear colour.
   std::fill(fb.pixels.begin(), fb.pixels.end(), 0xFF202020);
   // Draw lines with white color.
-  Draw_line(fb, p1, p2, 0xFFFFFFFF);
+  Draw_Triangle(fb, p1, p2, p3, 0xFFFF0000);
 
   SDL_UpdateTexture(m_texture, nullptr, fb.pixels.data(),
                     WIDTH * sizeof(std::uint32_t));
